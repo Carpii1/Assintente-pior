@@ -1,19 +1,22 @@
 import os
 import time
 import json
-import csv
-import io
 import requests
+
+try:
+    from eval.excel_export import export_latencia_30_xlsx
+except ImportError:
+    from excel_export import export_latencia_30_xlsx
 
 SERVER_URL = "http://127.0.0.1:8000"
 
 def run_latency_benchmark(output_dir="eval"):
     """
     Executa bateria de pelo menos 30 interações para medir a latência etapa por etapa.
-    Gera tabela CSV e relatório JSON em eval/.
+    Gera planilha Excel (.xlsx) e relatório JSON em eval/.
     """
     os.makedirs(output_dir, exist_ok=True)
-    csv_file = os.path.join(output_dir, "benchmark_latencia_30.csv")
+    xlsx_file = os.path.join(output_dir, "benchmark_latencia_30.xlsx")
     json_file = os.path.join(output_dir, "benchmark_latencia_30.json")
 
     prompts = [
@@ -63,12 +66,6 @@ def run_latency_benchmark(output_dir="eval"):
         print(f"[{i:02d}/30] Latência Servidor: {server_latency}ms | Total: {roundtrip_ms}ms | Status: {status}")
         time.sleep(0.3)
 
-    # Escreve CSV
-    with open(csv_file, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["iteracao", "prompt", "latencia_servidor_ms", "tempo_total_roundtrip_ms", "backend", "status"])
-        writer.writeheader()
-        writer.writerows(results)
-
     # Calcula médias
     valid_latencies = [r["latencia_servidor_ms"] for r in results if r["status"] == "sucesso"]
     valid_roundtrips = [r["tempo_total_roundtrip_ms"] for r in results if r["status"] == "sucesso"]
@@ -83,10 +80,12 @@ def run_latency_benchmark(output_dir="eval"):
         "dados": results
     }
 
+    export_latencia_30_xlsx(summary, xlsx_file)
+
     with open(json_file, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2, ensure_ascii=False)
 
-    print(f"\n[Concluído] Resultados salvos em:\n - {csv_file}\n - {json_file}")
+    print(f"\n[Concluído] Resultados salvos em:\n - {xlsx_file}\n - {json_file}")
     print(f"Média Latência Servidor: {summary['latencia_media_servidor_ms']} ms")
 
 if __name__ == "__main__":

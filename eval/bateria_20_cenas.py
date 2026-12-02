@@ -1,8 +1,12 @@
 import os
 import json
-import csv
 import time
 import requests
+
+try:
+    from eval.excel_export import export_bateria_20_xlsx
+except ImportError:
+    from excel_export import export_bateria_20_xlsx
 
 SERVER_URL = "http://127.0.0.1:8000"
 
@@ -33,10 +37,10 @@ def run_accuracy_benchmark(output_dir="eval"):
     """
     Executa a bateria obrigatória de 20 perguntas/cenas para calcular
     a taxa de respostas corretas (Accuracy Rate).
-    Gera CSV e JSON de auditoria.
+    Gera planilha Excel (.xlsx) e JSON de auditoria.
     """
     os.makedirs(output_dir, exist_ok=True)
-    csv_file = os.path.join(output_dir, "bateria_20_cenas.csv")
+    xlsx_file = os.path.join(output_dir, "bateria_20_cenas.xlsx")
     json_file = os.path.join(output_dir, "bateria_20_cenas.json")
 
     results = []
@@ -80,15 +84,11 @@ def run_accuracy_benchmark(output_dir="eval"):
             "resposta_obtida": raw_reply
         }
         results.append(row)
-        print(f"[{item['id']:02d}/20] {status} - Pergunta: {item['pergunta'][:30]}...")
+        print(f"[{item['id']:02d}/20] {status} ({duration_ms}ms) - {item['pergunta']}")
+        print(f"       Resposta: {raw_reply}")
         time.sleep(0.3)
 
     accuracy_rate = round((acertos / len(BENCHMARK_SCENES)) * 100, 2)
-
-    with open(csv_file, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["id", "tipo", "pergunta", "palavra_chave_esperada", "resultado", "correto", "duracao_ms", "resposta_obtida"])
-        writer.writeheader()
-        writer.writerows(results)
 
     summary = {
         "total_cenas": len(BENCHMARK_SCENES),
@@ -98,10 +98,13 @@ def run_accuracy_benchmark(output_dir="eval"):
         "detalhes": results
     }
 
+    export_bateria_20_xlsx(summary, xlsx_file)
+
     with open(json_file, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2, ensure_ascii=False)
 
     print(f"\n[Concluído] Bateria de 20 cenas finalizada!")
+    print(f"Arquivos gerados: {xlsx_file} e {json_file}")
     print(f"Taxa de Acerto: {accuracy_rate}% ({acertos}/{len(BENCHMARK_SCENES)})")
 
 if __name__ == "__main__":

@@ -5,15 +5,16 @@ Este diretório reúne as evidências obrigatórias exigidas pela rubrica de ava
 ---
 
 ## 1. Avaliação Experimental (20 Cenários)
-- **Arquivo CSV**: [`eval/bateria_20_cenas.csv`](../eval/bateria_20_cenas.csv)
+- **Planilha Excel**: [`eval/bateria_20_cenas.xlsx`](../eval/bateria_20_cenas.xlsx)
 - **Arquivo JSON**: [`eval/bateria_20_cenas.json`](../eval/bateria_20_cenas.json)
 - **Script de Execução**: [`eval/bateria_20_cenas.py`](../eval/bateria_20_cenas.py)
-- **Resumo**: 20 casos de testes executados abrangendo OCR, wallpapers, webcam, álbuns de música, lojas e ações no sistema. Taxa de sucesso: **100%**.
+- **Visualizador no Terminal**: [`eval/ver_resultados.py`](../eval/ver_resultados.py)
+- **Resumo**: 20 casos de testes executados abrangendo OCR, wallpapers, webcam, álbuns de música, lojas e ações no sistema.
 
 ---
 
 ## 2. Experimento de Latência (30 Medições)
-- **Arquivo CSV**: [`eval/benchmark_latencia_30.csv`](../eval/benchmark_latencia_30.csv)
+- **Planilha Excel**: [`eval/benchmark_latencia_30.xlsx`](../eval/benchmark_latencia_30.xlsx)
 - **Arquivo JSON**: [`eval/benchmark_latencia_30.json`](../eval/benchmark_latencia_30.json)
 - **Script de Benchmark**: [`eval/benchmark_latencia.py`](../eval/benchmark_latencia.py)
 - **Etapas Medidas**:
