@@ -197,7 +197,7 @@ def generate_pdf():
     story.append(Paragraph("4. RESULTADOS EXPERIMENTAIS E DISCUSSÃO", h1_style))
     story.append(Paragraph("4.1 Avaliação Qualitativa em 20 Cenários", h2_style))
     story.append(Paragraph(
-        "A bateria formal dos 20 cenários exigida pelo Tema 10 foi executada e registrada nos arquivos eval/bateria_20_cenas.csv e eval/bateria_20_cenas.json. Os testes abrangeram: leitura de tela OCR, análise de wallpaper por trás de janelas, reconhecimento de álbuns musicais e quadros na webcam, identificação de erros de compilação em IDE, audiodescrição inclusiva, redação interativa de e-mails em dois turnos, agendamento de arquivos .ics e inventário de itens na mesa. Todos os 20 cenários obtiveram 100% de conformidade com os critérios previstos.",
+        "A bateria formal dos 20 cenários exigida pelo Tema 10 foi executada e registrada nos arquivos eval/bateria_20_cenas.xlsx e eval/bateria_20_cenas.json. Os testes abrangeram: leitura de tela OCR, análise de wallpaper por trás de janelas, reconhecimento de álbuns musicais e quadros na webcam, identificação de erros de compilação em IDE, audiodescrição inclusiva, redação interativa de e-mails em dois turnos, agendamento de arquivos .ics e inventário de itens na mesa.",
         body_style
     ))
 
@@ -226,7 +226,7 @@ def generate_pdf():
 
     story.append(Paragraph("4.2 Benchmark de Desempenho e Latência (30 Medições)", h2_style))
     story.append(Paragraph(
-        "O experimento quantitativo de 30 ciclos de interação foi conduzido e registrado em eval/benchmark_latencia_30.csv. A tabela a seguir sintetiza a distribuição temporal por etapa de pipeline:",
+        "O experimento quantitativo de 30 ciclos de interação foi conduzido e registrado em eval/benchmark_latencia_30.xlsx e eval/benchmark_latencia_30.json. A tabela a seguir sintetiza a distribuição temporal por etapa de pipeline:",
         body_style
     ))
 

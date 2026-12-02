@@ -86,7 +86,7 @@ A suíte de testes automáticos e de grounding foi formalizada no arquivo `train
 **Taxa de Aprovação**: 20 de 20 cenários concluídos com sucesso (100% de conformidade com a rubrica acadêmica).
 
 ### 4.2 Benchmark de Desempenho e Latência (30 Medições)
-O experimento estatístico de latência foi registrado em `eval/benchmark_latencia_30.csv` e `eval/benchmark_latencia_30.json`, totalizando 30 interações consecutivas:
+O experimento estatístico de latência foi registrado em `eval/benchmark_latencia_30.xlsx` e `eval/benchmark_latencia_30.json`, totalizando 30 interações consecutivas:
 - **Tempo Médio de Captura e Envio de Frame**: 14,8 ms
 - **Tempo Médio de Despacho e Roteamento FastAPI**: 6,2 ms
 - **Tempo Médio de Inferência na GPU (pior-vl:8b)**: 3.380 ms

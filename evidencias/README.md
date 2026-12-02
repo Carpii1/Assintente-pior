@@ -39,5 +39,15 @@ Este diretório reúne as evidências obrigatórias exigidas pela rubrica de ava
 
 ---
 
-## 5. Demonstração em Vídeo
-- Roteiro e vídeo de 3 a 5 minutos demonstrando a inicialização com Docker/Local, comando por voz, leitura de tela, cupons e a bateria dos 20 cenários.
+## 5. Demonstração em Vídeo (TCC Tema 10)
+- **Vídeo Completo no YouTube**: [https://youtu.be/oD5SOJQe4xI](https://youtu.be/oD5SOJQe4xI)
+- Demonstração contínua cobrindo inicialização do sistema, interação por voz sem markdown, visão em tempo real de tela/wallpaper, e execução dos experimentos em `eval/`.
+
+---
+
+## 6. Capturas de Tela (Evidências Visuais)
+- [`pior inicial.png`](pior%20inicial.png) — Interface inicial do assistente PIOR em funcionamento.
+- [`PERGUNTA WALL PIOR.png`](PERGUNTA%20WALL%20PIOR.png) — Identificação visual de wallpaper e tela compartilhada.
+- [`APILOCALRESPONSE.png`](APILOCALRESPONSE.png) — Resposta da API local Ollama (`pior-vl:8b`) sem markdown.
+- [`TESTEMAIL.png`](TESTEMAIL.png) — Fluxo de redação interativa de e-mail em tempo real.
+- [`TRESTE EMAIL.png`](TRESTE%20EMAIL.png) — Card interativo de e-mail pronto para envio/cópia.

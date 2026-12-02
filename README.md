@@ -62,7 +62,16 @@ tcc/
 │   └── manual/                # Scripts de validação e testes visuais pontuais
 ├── eval/                      # Benchmarks e avaliação dos 20 cenários de uso
 │   ├── bateria_20_cenas.py    # Teste de conformidade dos 20 cenários
-│   └── benchmark_latencia.py  # Medição de latência e tempo de inferência
+│   ├── bateria_20_cenas.xlsx  # Planilha Excel com resultados dos 20 cenários
+│   ├── benchmark_latencia.py  # Medição de latência (30 interações)
+│   ├── benchmark_latencia_30.xlsx # Planilha Excel com métricas de latência
+│   └── ver_resultados.py      # Visualizador legível dos resultados no terminal
+├── docs/                      # Documentação técnica e artigo acadêmico ABNT
+│   ├── arquitetura.md         # Arquitetura e diagrama do sistema
+│   ├── tcc_trabalho_academico_abnt.md
+│   └── TCC_Tema_10_PIOR_ABNT.pdf
+├── evidencias/                # Prints e índice de evidências do TCC
+│   └── README.md              # Índice de evidências e link do vídeo
 ├── scripts/                   # Utilitários de diagnóstico e consulta
 ├── documentos_pior/           # Diretório de arquivos e compromissos gerados pelo assistente
 ├── tmp/                       # Diretório para gravações e buffers temporários
@@ -94,8 +103,8 @@ tcc/
 
 1. Clone o repositório:
    ```bash
-   git clone https://github.com/SEU_USUARIO/pior-assistant.git
-   cd pior-assistant
+   git clone https://github.com/Carpii1/Assintente-pior.git
+   cd Assintente-pior
    ```
 
 2. Crie e ative um ambiente virtual:
@@ -138,6 +147,16 @@ tcc/
 docker compose up --build
 ```
 Acesse `http://localhost:8000`.
+
+---
+
+## 🎥 Demonstração e Documentação Acadêmica (TCC - Tema 10)
+
+- **Vídeo de Demonstração**: [Assista no YouTube (https://youtu.be/oD5SOJQe4xI)](https://youtu.be/oD5SOJQe4xI)
+- **Trabalho Acadêmico (ABNT)**: [`docs/TCC_Tema_10_PIOR_ABNT.pdf`](docs/TCC_Tema_10_PIOR_ABNT.pdf) | [`docs/tcc_trabalho_academico_abnt.md`](docs/tcc_trabalho_academico_abnt.md)
+- **Índice de Evidências e Prints**: [`evidencias/README.md`](evidencias/README.md)
+- **Resultados em Planilha Excel**: [`eval/bateria_20_cenas.xlsx`](eval/bateria_20_cenas.xlsx) e [`eval/benchmark_latencia_30.xlsx`](eval/benchmark_latencia_30.xlsx)
+- **Engenharia de Prompts**: [`PROMPTS.md`](PROMPTS.md)
 
 ---
 
